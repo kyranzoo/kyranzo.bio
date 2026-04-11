@@ -3,33 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multic12</title>
 
-<title>Kyranzo Portfolio</title>
-
-<!-- Custom Font -->
-<style>
-@font-face {
-  font-family: 'CustomFont';
-  src: url('assets/font.ttf');
-}
-</style>
-
-<!-- SkinView3D -->
 <script src="https://unpkg.com/skinview3d"></script>
 
 <style>
+@font-face {
+  font-family: Custom;
+  src: url("assets/font.ttf");
+}
+
 :root {
-  --bg: #0a0f1c;
-  --primary: #00bfff;
-  --secondary: #00ffff;
-  --text: #e0e0e0;
+  --bg: #0b1220;
+  --card: #121a2b;
+  --primary: #4cc9f0;
+  --secondary: #00f5d4;
+  --text: #d9e1ff;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'CustomFont', sans-serif;
+  font-family: Custom, sans-serif;
 }
 
 body {
@@ -37,16 +33,16 @@ body {
   color: var(--text);
 }
 
-/* Kyranzo highlight */
-.kyranzo {
-  color: var(--primary);
-}
-
-/* Layout */
-section {
-  padding: 60px 20px;
+/* SOFT CONTAINER */
+.container {
   max-width: 1100px;
   margin: auto;
+  padding: 60px 20px;
+}
+
+/* NAME STYLE */
+.name {
+  color: var(--primary);
 }
 
 /* HERO */
@@ -54,6 +50,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 40px;
   flex-wrap: wrap;
 }
 
@@ -62,25 +59,31 @@ section {
 }
 
 .hero-text h1 {
-  font-size: 2.5rem;
+  font-size: 2.4rem;
 }
 
 .hero-text p {
-  margin: 20px 0;
+  margin-top: 15px;
+  opacity: 0.8;
 }
 
 .hero img {
-  width: 250px;
-  border-radius: 20px;
+  width: 240px;
+  border-radius: 25px;
+  box-shadow: 0 0 30px rgba(0,255,255,0.15);
 }
 
-/* BUTTON */
-.btn {
-  background: linear-gradient(45deg, var(--primary), var(--secondary));
-  padding: 10px 20px;
-  color: black;
-  text-decoration: none;
-  border-radius: 10px;
+/* CARD STYLE (MCTIERS FEEL) */
+.card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,255,255,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
 }
 
 /* CHARACTER */
@@ -88,37 +91,53 @@ section {
   text-align: center;
 }
 
-/* SERVER */
-.server {
+/* FLEX SPLIT */
+.split {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.split .card {
+  flex: 1;
+  min-width: 250px;
   text-align: center;
 }
 
-.server-box {
-  background: #111827;
-  padding: 20px;
-  border-radius: 15px;
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: black;
+  text-decoration: none;
 }
 
 /* VIDEO */
-#videos iframe {
+#latestVideo iframe {
   width: 100%;
-  max-width: 700px;
-  height: 400px;
-  border-radius: 15px;
+  height: 380px;
+  border-radius: 20px;
 }
 
 /* FOOTER */
 footer {
   text-align: center;
-  padding: 20px;
-  opacity: 0.6;
+  opacity: 0.5;
+  padding: 30px;
 }
 
 /* RESPONSIVE */
-@media(max-width: 768px) {
+@media (max-width: 768px) {
   .hero {
     flex-direction: column;
     text-align: center;
+  }
+
+  #latestVideo iframe {
+    height: 220px;
   }
 }
 </style>
@@ -127,106 +146,109 @@ footer {
 <body>
 
 <!-- HERO -->
-<section class="hero">
+<div class="container hero">
   <div class="hero-text">
-    <h1>Hello, I'm <span class="kyranzo">Kyranzo</span></h1>
-    <p id="hero-desc">Multicraft creator, mod developer, and server owner.</p>
-    <a href="#server" class="btn">Join My Server</a>
+    <h1>Hello, I'm <span class="name">Multic12</span></h1>
+    <p id="heroText"></p>
   </div>
 
-  <img src="assets/your-photo.png" alt="Profile">
-</section>
+  <img src="assets/photo.png">
+</div>
 
 <!-- CHARACTER -->
-<section id="character">
-  <h2>My Character</h2>
-  <canvas id="skin_container" width="300" height="400"></canvas>
-</section>
+<div class="container" id="character">
+  <h2>Character Preview</h2>
+  <canvas id="skin" width="300" height="400"></canvas>
+</div>
 
-<!-- SERVER -->
-<section id="server" class="server">
-  <h2>Join <span class="kyranzo">Kyranzo</span>'s Server</h2>
-
-  <div class="server-box">
-    <p id="server-ip">IP: play.yourserver.com</p>
-    <br>
-    <a id="discord-link" href="https://discord.gg/YOURINVITE" target="_blank" class="btn">
-      Join Discord
-    </a>
+<!-- SERVER + DISCORD -->
+<div class="container split">
+  
+  <div class="card">
+    <h2>Multicraft Server</h2>
+    <p id="inviteCode"></p>
   </div>
-</section>
 
-<!-- VIDEOS -->
-<section id="videos">
+  <div class="card">
+    <h2>Discord</h2>
+    <a id="discordBtn" class="btn" target="_blank">Join Discord</a>
+  </div>
+
+</div>
+
+<!-- VIDEO -->
+<div class="container">
   <h2>Latest Video</h2>
   <div id="latestVideo"></div>
-
-  <br>
-  <a id="channel-link" href="https://youtube.com/YOURCHANNEL" target="_blank" class="btn">
-    Visit Channel
-  </a>
-</section>
+  <a id="channelBtn" class="btn" target="_blank">Visit Channel</a>
+</div>
 
 <footer>
-  <p>© 2026 <span class="kyranzo">Kyranzo</span></p>
+  © 2026 <span class="name">Multic12</span>
 </footer>
 
 <script>
-/* =========================
-   EASY EDIT CONFIG
-========================= */
+/* ================= EDIT EVERYTHING HERE ================= */
 
-const CONFIG = {
-  channelId: "YOUR_CHANNEL_ID",
+const DATA = {
+  heroText: "Multicraft developer, custom boss creator, and server builder.",
+  inviteCode: "Invite Code: ABC123",
+  discord: "https://discord.gg/YOUR",
+  channel: "https://youtube.com/YOUR",
   apiKey: "YOUR_API_KEY",
-  serverIP: "play.yourserver.com",
-  discord: "https://discord.gg/YOURINVITE",
-  channelLink: "https://youtube.com/YOURCHANNEL"
+  channelId: "YOUR_CHANNEL_ID"
 };
 
-/* APPLY CONFIG */
-document.getElementById("server-ip").innerText = "IP: " + CONFIG.serverIP;
-document.getElementById("discord-link").href = CONFIG.discord;
-document.getElementById("channel-link").href = CONFIG.channelLink;
+/* APPLY TEXT */
+document.getElementById("heroText").innerText = DATA.heroText;
+document.getElementById("inviteCode").innerText = DATA.inviteCode;
+document.getElementById("discordBtn").href = DATA.discord;
+document.getElementById("channelBtn").href = DATA.channel;
 
-/* =========================
-   SKIN VIEWER
-========================= */
+/* ================= FIXED SKINVIEW3D ================= */
 
-const viewer = new skinview3d.SkinViewer({
-    canvas: document.getElementById("skin_container"),
-    width: 300,
-    height: 400,
-    skin: "assets/skin.png"
+const skinViewer = new skinview3d.SkinViewer({
+  canvas: document.getElementById("skin"),
+  width: 300,
+  height: 400
 });
 
-viewer.autoRotate = true;
-viewer.controls.enableRotate = true;
+skinViewer.loadSkin("assets/skin.png");
 
-/* =========================
-   YOUTUBE AUTO FETCH
-========================= */
+/* lighting fix */
+skinViewer.lightRotationX = Math.PI / 6;
+skinViewer.lightRotationY = Math.PI / 4;
 
-async function loadLatestVideo() {
+/* animation loop */
+const control = skinview3d.createOrbitControls(skinViewer);
+control.enableZoom = false;
+
+function animate() {
+  requestAnimationFrame(animate);
+  skinViewer.rotation.y += 0.01;
+}
+animate();
+
+/* ================= YOUTUBE ================= */
+
+async function loadVideo() {
   try {
-    const url = `https://www.googleapis.com/youtube/v3/search?key=${CONFIG.apiKey}&channelId=${CONFIG.channelId}&order=date&part=snippet&type=video&maxResults=1`;
+    const res = await fetch(
+      `https://www.googleapis.com/youtube/v3/search?key=${DATA.apiKey}&channelId=${DATA.channelId}&part=snippet&order=date&type=video&maxResults=1`
+    );
 
-    const res = await fetch(url);
     const data = await res.json();
+    const id = data.items[0].id.videoId;
 
-    const videoId = data.items[0].id.videoId;
-
-    document.getElementById("latestVideo").innerHTML = `
-      <iframe src="https://www.youtube.com/embed/${videoId}"
-      frameborder="0" allowfullscreen></iframe>
-    `;
-  } catch (e) {
+    document.getElementById("latestVideo").innerHTML =
+      `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
+  } catch {
     document.getElementById("latestVideo").innerText =
-      "Failed to load latest video.";
+      "Video failed to load";
   }
 }
 
-loadLatestVideo();
+loadVideo();
 </script>
 
 </body>
