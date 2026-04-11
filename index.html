@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kyranzo Portfolio</title>
+
+<!-- Custom Font -->
+<style>
+@font-face {
+  font-family: 'CustomFont';
+  src: url('assets/font.ttf');
+}
+</style>
+
+<!-- SkinView3D -->
+<script src="https://unpkg.com/skinview3d"></script>
+
+<style>
+:root {
+  --bg: #0a0f1c;
+  --primary: #00bfff;
+  --secondary: #00ffff;
+  --text: #e0e0e0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'CustomFont', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Kyranzo highlight */
+.kyranzo {
+  color: var(--primary);
+}
+
+/* Layout */
+section {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+}
+
+.hero-text p {
+  margin: 20px 0;
+}
+
+.hero img {
+  width: 250px;
+  border-radius: 20px;
+}
+
+/* BUTTON */
+.btn {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  padding: 10px 20px;
+  color: black;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+/* CHARACTER */
+#character {
+  text-align: center;
+}
+
+/* SERVER */
+.server {
+  text-align: center;
+}
+
+.server-box {
+  background: #111827;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+/* VIDEO */
+#videos iframe {
+  width: 100%;
+  max-width: 700px;
+  height: 400px;
+  border-radius: 15px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.6;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Hello, I'm <span class="kyranzo">Kyranzo</span></h1>
+    <p id="hero-desc">Multicraft creator, mod developer, and server owner.</p>
+    <a href="#server" class="btn">Join My Server</a>
+  </div>
+
+  <img src="assets/your-photo.png" alt="Profile">
+</section>
+
+<!-- CHARACTER -->
+<section id="character">
+  <h2>My Character</h2>
+  <canvas id="skin_container" width="300" height="400"></canvas>
+</section>
+
+<!-- SERVER -->
+<section id="server" class="server">
+  <h2>Join <span class="kyranzo">Kyranzo</span>'s Server</h2>
+
+  <div class="server-box">
+    <p id="server-ip">IP: play.yourserver.com</p>
+    <br>
+    <a id="discord-link" href="https://discord.gg/YOURINVITE" target="_blank" class="btn">
+      Join Discord
+    </a>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <h2>Latest Video</h2>
+  <div id="latestVideo"></div>
+
+  <br>
+  <a id="channel-link" href="https://youtube.com/YOURCHANNEL" target="_blank" class="btn">
+    Visit Channel
+  </a>
+</section>
+
+<footer>
+  <p>© 2026 <span class="kyranzo">Kyranzo</span></p>
+</footer>
+
+<script>
+/* =========================
+   EASY EDIT CONFIG
+========================= */
+
+const CONFIG = {
+  channelId: "YOUR_CHANNEL_ID",
+  apiKey: "YOUR_API_KEY",
+  serverIP: "play.yourserver.com",
+  discord: "https://discord.gg/YOURINVITE",
+  channelLink: "https://youtube.com/YOURCHANNEL"
+};
+
+/* APPLY CONFIG */
+document.getElementById("server-ip").innerText = "IP: " + CONFIG.serverIP;
+document.getElementById("discord-link").href = CONFIG.discord;
+document.getElementById("channel-link").href = CONFIG.channelLink;
+
+/* =========================
+   SKIN VIEWER
+========================= */
+
+const viewer = new skinview3d.SkinViewer({
+    canvas: document.getElementById("skin_container"),
+    width: 300,
+    height: 400,
+    skin: "assets/skin.png"
+});
+
+viewer.autoRotate = true;
+viewer.controls.enableRotate = true;
+
+/* =========================
+   YOUTUBE AUTO FETCH
+========================= */
+
+async function loadLatestVideo() {
+  try {
+    const url = `https://www.googleapis.com/youtube/v3/search?key=${CONFIG.apiKey}&channelId=${CONFIG.channelId}&order=date&part=snippet&type=video&maxResults=1`;
+
+    const res = await fetch(url);
+    const data = await res.json();
+
+    const videoId = data.items[0].id.videoId;
+
+    document.getElementById("latestVideo").innerHTML = `
+      <iframe src="https://www.youtube.com/embed/${videoId}"
+      frameborder="0" allowfullscreen></iframe>
+    `;
+  } catch (e) {
+    document.getElementById("latestVideo").innerText =
+      "Failed to load latest video.";
+  }
+}
+
+loadLatestVideo();
+</script>
+
+</body>
+</html>
