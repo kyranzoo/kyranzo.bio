@@ -1,45 +1,254 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>SkinViewer Auto Deploy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multic12</title>
+
+<script src="https://unpkg.com/skinview3d"></script>
 
 <style>
-body {
-  margin: 0;
-  background: #000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+@font-face {
+  font-family: Custom;
+  src: url("assets/font.ttf");
 }
-canvas {
-  width: 400px;
-  height: 500px;
+
+:root {
+  --bg: #0b1220;
+  --card: #121a2b;
+  --primary: #4cc9f0;
+  --secondary: #00f5d4;
+  --text: #d9e1ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Custom, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* SOFT CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+/* NAME STYLE */
+.name {
+  color: var(--primary);
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 2.4rem;
+}
+
+.hero-text p {
+  margin-top: 15px;
+  opacity: 0.8;
+}
+
+.hero img {
+  width: 240px;
+  border-radius: 25px;
+  box-shadow: 0 0 30px rgba(0,255,255,0.15);
+}
+
+/* CARD STYLE (MCTIERS FEEL) */
+.card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,255,255,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* CHARACTER */
+#character {
+  text-align: center;
+}
+
+/* FLEX SPLIT */
+.split {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.split .card {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: black;
+  text-decoration: none;
+}
+
+/* VIDEO */
+#latestVideo iframe {
+  width: 100%;
+  height: 380px;
+  border-radius: 20px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  opacity: 0.5;
+  padding: 30px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #latestVideo iframe {
+    height: 220px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="skin_container"></canvas>
+<!-- HERO -->
+<div class="container hero">
+  <div class="hero-text">
+    <h1>Hello, I'm <span class="name">Multic12</span></h1>
+    <p id="heroText"></p>
+  </div>
 
-<script src="js/three.min.js"></script>
-<script src="js/skinview3d.bundle.js"></script>
+  <img src="assets/photo.png">
+</div>
+
+<!-- CHARACTER -->
+<div class="container" id="character">
+  <h2>Character Preview</h2>
+  <canvas id="skin" width="300" height="400"></canvas>
+</div>
+
+<!-- SERVER + DISCORD -->
+<div class="container split">
+  
+  <div class="card">
+    <h2>Multicraft Server</h2>
+    <p id="inviteCode"></p>
+  </div>
+
+  <div class="card">
+    <h2>Discord</h2>
+    <a id="discordBtn" class="btn" target="_blank">Join Discord</a>
+  </div>
+
+</div>
+
+<!-- VIDEO -->
+<div class="container">
+  <h2>Latest Video</h2>
+  <div id="latestVideo"></div>
+  <a id="channelBtn" class="btn" target="_blank">Visit Channel</a>
+</div>
+
+<footer>
+  © 2026 <span class="name">Multic12</span>
+</footer>
 
 <script>
-const viewer = new skinview3d.SkinViewer({
-    canvas: document.getElementById("skin_container"),
-    width: 400,
-    height: 500,
-    skin: "skins/steve.png"
+/* ================= EDIT EVERYTHING HERE ================= */
+
+const DATA = {
+  heroText: "Multicraft developer, custom boss creator, and server builder.",
+  inviteCode: "Invite Code: ABC123",
+  discord: "https://discord.gg/YOUR",
+  channel: "https://youtube.com/YOUR",
+  apiKey: "YOUR_API_KEY",
+  channelId: "YOUR_CHANNEL_ID"
+};
+
+/* APPLY TEXT */
+document.getElementById("heroText").innerText = DATA.heroText;
+document.getElementById("inviteCode").innerText = DATA.inviteCode;
+document.getElementById("discordBtn").href = DATA.discord;
+document.getElementById("channelBtn").href = DATA.channel;
+
+/* ================= FIXED SKINVIEW3D ================= */
+
+const skinViewer = new skinview3d.SkinViewer({
+  canvas: document.getElementById("skin"),
+  width: 300,
+  height: 400
 });
 
-// rotation + animation
-viewer.autoRotate = true;
-viewer.autoRotateSpeed = 2;
-viewer.animation = new skinview3d.WalkingAnimation();
+skinViewer.loadSkin("assets/skin.png");
+
+/* lighting fix */
+skinViewer.lightRotationX = Math.PI / 6;
+skinViewer.lightRotationY = Math.PI / 4;
+
+/* animation loop */
+const control = skinview3d.createOrbitControls(skinViewer);
+control.enableZoom = false;
+
+function animate() {
+  requestAnimationFrame(animate);
+  skinViewer.rotation.y += 0.01;
+}
+animate();
+
+/* ================= YOUTUBE ================= */
+
+async function loadVideo() {
+  try {
+    const res = await fetch(
+      `https://www.googleapis.com/youtube/v3/search?key=${DATA.apiKey}&channelId=${DATA.channelId}&part=snippet&order=date&type=video&maxResults=1`
+    );
+
+    const data = await res.json();
+    const id = data.items[0].id.videoId;
+
+    document.getElementById("latestVideo").innerHTML =
+      `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
+  } catch {
+    document.getElementById("latestVideo").innerText =
+      "Video failed to load";
+  }
+}
+
+loadVideo();
 </script>
 
 </body>
-</html>
